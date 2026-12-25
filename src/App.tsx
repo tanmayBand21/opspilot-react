@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { FormEvent } from "react";
-import { Activity, ArrowUpRight, Bell, Box, CalendarDays, Check, ChevronDown, CircleHelp, Clock3, Download, LayoutDashboard, LifeBuoy, MapPin, Menu, Package, Plus, Search, Settings, ShieldCheck, Truck, Users, Wallet, X, MoreHorizontal } from "lucide-react";
+import { Activity, ArrowUpRight, Bell, CalendarDays, Check, ChevronDown, CircleHelp, Clock3, Download, LayoutDashboard, MapPin, Menu, Package, Plus, Search, Settings, ShieldCheck, Truck, Users, Wallet, X, MoreHorizontal } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import StatCard from "./components/StatCard";
 import ShipmentTable, { StatusPill } from "./components/ShipmentTable";
