@@ -29,6 +29,6 @@ describe("OpsPilot dashboard", () => {
     fireEvent.change(screen.getByPlaceholderText("e.g. Alex Morgan"), { target: { value: "Jamie Lee" } });
     fireEvent.change(screen.getByPlaceholderText("e.g. San Francisco, US"), { target: { value: "Dallas, US" } });
     fireEvent.click(screen.getByRole("button", { name: /create shipment/i }));
-    expect(screen.getByText("Jamie Lee")).toBeInTheDocument();
+    expect(screen.getAllByText("Jamie Lee").length).toBeGreaterThan(0);
   });
 });
