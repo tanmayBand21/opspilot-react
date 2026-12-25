@@ -1,16 +1,17 @@
 import { useMemo, useState } from "react";
+import { useShipments } from "./features/shipments/hooks/useShipments";
 import type { FormEvent } from "react";
 import { Activity, ArrowUpRight, Bell, CalendarDays, Check, ChevronDown, CircleHelp, Clock3, Download, LayoutDashboard, MapPin, Menu, Package, Plus, Search, Settings, ShieldCheck, Truck, Users, Wallet, X, MoreHorizontal } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import StatCard from "./components/StatCard";
 import ShipmentTable, { StatusPill } from "./components/ShipmentTable";
-import { shipments as initialShipments, weeklyVolume } from "./data";
+import { weeklyVolume } from "./data";
 import type { Shipment, ShipmentStatus } from "./types";
 
 type Filter = "All shipments" | ShipmentStatus;
 
 export default function App() {
-  const [shipments, setShipments] = useState(initialShipments);
+  const { shipments, setShipments, loading, error, retry } = useShipments();
   const [filter, setFilter] = useState<Filter>("All shipments");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Shipment | null>(null);
@@ -121,7 +122,7 @@ export default function App() {
           <section className="panel shipments-panel" id="shipments">
             <div className="panel-heading shipments-heading"><div><h2>Recent shipments</h2><p>Keep an eye on your latest orders and deliveries.</p></div><button className="text-button" onClick={() => {setFilter("All shipments");setSearch("");}}>View all shipments <ArrowUpRight size={15}/></button></div>
             <div className="table-toolbar"><div className="filter-tabs">{(["All shipments","In transit","Delivered","Delayed","Processing"] as Filter[]).map((item) => <button key={item} className={filter===item?"filter-tab selected":"filter-tab"} onClick={() => setFilter(item)}>{item}{item==="All shipments"&&<span>{counts.all}</span>}</button>)}</div><label className="search-field"><Search size={16}/><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search shipments..." aria-label="Search shipments"/><kbd>⌘ K</kbd></label></div>
-            <ShipmentTable rows={filtered} onSelect={setSelected}/>
+            {loading ? <div className="empty-state" role="status"><strong>Loading shipments…</strong><span>Getting the latest demo records.</span></div> : error ? <div className="empty-state" role="alert"><strong>Something went wrong</strong><span>{error}</span><button className="text-button" onClick={retry}>Try again</button></div> : <ShipmentTable rows={filtered} onSelect={setSelected}/>}
             <div className="table-footer"><span>Showing <strong>{filtered.length}</strong> of <strong>{shipments.length}</strong> shipments</span><div><button disabled className="pagination-button">Previous</button><button className="pagination-button current">1</button><button disabled className="pagination-button">Next</button></div></div>
           </section>
           <footer className="page-footer"><span>© 2026 OpsPilot. Operations, made clearer.</span><span><i/> All systems operational</span></footer>
